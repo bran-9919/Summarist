@@ -10,7 +10,10 @@ import SettingsPage from "./pages/SettingsPage";
 import LibraryPage from "./pages/LibraryPage";
 
 const rawBase = import.meta.env.BASE_URL || "/";
-const basename = rawBase === "/" ? undefined : rawBase.replace(/\/+$/, "");
+const basename =
+  rawBase === "/" || rawBase === ""
+    ? undefined
+    : rawBase.replace(/\/+$/, "") || undefined;
 
 export default function App() {
   return (
